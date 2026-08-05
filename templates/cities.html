@@ -1,0 +1,3 @@
+{% extends 'base.html' %}{% block title %}City Maps{% endblock %}{% block content %}
+<section class="page-hero"><div class="container"><h1 class="page-title">Student-friendly cities map</h1><p class="lead">Click a city to open its guide and real Google Map embed.</p></div></section><section class="section pt-2"><div class="container city-page"><div class="city-list">{% for c in ['zhengzhou','beijing','shanghai','hangzhou','chengdu','xian','guangzhou'] %}<button class="city-chip" data-city="{{ c }}" onclick="loadCity('{{ c }}')">{{ c.title() }}</button>{% endfor %}</div><div><div id="cityInfo" class="cardx"></div><div class="map-box mt-3"><iframe id="cityMap" loading="lazy"></iframe></div></div></div></section>
+{% endblock %}

@@ -1,0 +1,49 @@
+{% extends 'base.html' %}{% block title %}StudyMate China | Home{% endblock %}{% block content %}
+<header class="hero"><div class="container hero-grid">
+  <div>
+    <span class="eyebrow"><i class="fa-solid fa-sparkles"></i> AI campus survival platform</span>
+    <h1>Survive China. Study smarter. <span class="gradient-text">Feel less lost.</span></h1>
+    <p class="lead">A modern student-life website with AI help, city maps, article guides, mood tools, games, planner notifications, and interactive survival missions for international students in China.</p>
+    <div class="hero-actions"><a class="btn-main" href="/assistant"><i class="fa-solid fa-robot"></i> Ask the AI</a><a class="btn-soft" href="/survival-lab"><i class="fa-solid fa-gamepad"></i> Start survival test</a></div>
+    <div class="quick-stats">
+      <a class="stat-link lift" href="/posts"><b>{{ posts|length }}</b><br><span>Articles</span></a>
+      <a class="stat-link lift" href="/assistant"><b>AI</b><br><span>Assistant</span></a>
+      <a class="stat-link lift" href="/tools"><b>9+</b><br><span>Tools</span></a>
+      <a class="stat-link lift" href="/games"><b>3</b><br><span>Games</span></a>
+    </div>
+  </div>
+  <div class="hero-card campus-live-card video-console">
+    <video id="campusVideo" autoplay muted loop playsinline class="campus-video" preload="metadata">
+      <source src="{{ url_for('static', filename='videos/campus_mode.mp4') }}" type="video/mp4">
+      Your browser does not support the video tag.
+    </video>
+    <div class="video-shade"></div>
+    <button class="watch-full-btn" type="button" onclick="openCampusVideo()">
+      <i class="fa-solid fa-play"></i> Watch full campus video
+    </button>
+    <div class="hero-overlay slim-tip">
+      <h3>Daily Student Tip</h3>
+      <p>{{ tip }}</p>
+      <a href="/tools" class="btn-soft">Open tools</a>
+    </div>
+  </div>
+  <div id="videoModal" class="video-modal" aria-hidden="true">
+    <button class="close-video" type="button" onclick="closeCampusVideo()">×</button>
+    <video id="fullCampusVideo" controls class="full-video" preload="metadata">
+      <source src="{{ url_for('static', filename='videos/campus_mode.mp4') }}" type="video/mp4">
+      Your browser does not support the video tag.
+    </video>
+  </div>
+</div></header>
+<section class="section"><div class="container"><div class="section-head"><div><span class="tag">Featured guides</span><h2 class="section-title">Useful, visual, not boring.</h2></div><a class="btn-soft" href="/posts">See all articles</a></div><div class="grid grid-4">
+{% for post in posts[:8] %}<a class="cardx article-card lift" href="/post/{{ post.id }}"><img src="{{ post.image }}"><div class="pad"><span class="tag">{{ post.category }}</span><h3>{{ post.title }}</h3><p class="tiny">{{ post.reading_time }} min read</p><p>{{ post.summary[:110] }}...</p></div></a>{% endfor %}
+</div></div></section>
+<section class="section"><div class="container"><div class="section-head"><div><span class="tag">Life gallery</span><h2 class="section-title">Click the photos to open mini survival stories.</h2></div></div><div class="gallery-grid">
+<button class="gallery-item" onclick="openGallery('Campus focus','https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=1200&q=80','Build a study corner, use short focus sessions, and keep deadlines visible. This connects with the productivity and planner sections.')"><img src="https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=1200&q=80"><span>Campus focus routine</span></button>
+<button class="gallery-item" onclick="openGallery('Food confidence','https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&w=1200&q=80','Explore food slowly, save trusted places, and keep backup meals for stressful days.')"><img src="https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&w=1200&q=80"><span>Food confidence</span></button>
+<button class="gallery-item" onclick="openGallery('Metro safety','https://images.unsplash.com/photo-1494515843206-f3117d3f51b7?auto=format&fit=crop&w=1200&q=80','Save station names in Chinese, screenshot routes, and check the correct train station before trips.')"><img src="https://images.unsplash.com/photo-1494515843206-f3117d3f51b7?auto=format&fit=crop&w=1200&q=80"><span>Metro safety</span></button>
+<button class="gallery-item" onclick="openGallery('Weekend reset','https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=1200&q=80','Use parks, museums, cafes, and old streets as a healthy reset when study life feels heavy.')"><img src="https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=1200&q=80"><span>Weekend reset</span></button>
+<button class="gallery-item" onclick="openGallery('Project presentation','https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=1200&q=80','Prepare a clean demo flow, screenshots, and a confident explanation of what you built.')"><img src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=1200&q=80"><span>Project presentation</span></button>
+</div></div></section><div id="galleryModal" class="modal-pop"></div>
+<section class="section"><div class="container grid grid-3"><a href="/cities" class="cardx pad lift"><h2>Real city maps</h2><p>Explore student-friendly cities with live Google map embeds.</p></a><a href="/dashboard" class="cardx pad lift"><h2>Mood dashboard</h2><p>Track your campus mood and see recent patterns.</p></a><a href="/games" class="cardx pad lift"><h2>Survival games</h2><p>Practice Chinese words, routes, and campus decisions.</p></a></div></section>
+{% endblock %}

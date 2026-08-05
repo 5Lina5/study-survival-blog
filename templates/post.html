@@ -1,0 +1,14 @@
+{% extends 'base.html' %}{% block title %}{{ post.title }}{% endblock %}{% block content %}
+<section class="page-hero"><div class="container"><span class="tag">{{ post.category }}</span><h1 class="page-title">{{ post.title }}</h1><p class="lead">{{ post.author }} • {{ post.date }} • {{ post.reading_time }} min read</p></div></section>
+<section class="section pt-2"><div class="container article-layout">
+  <article class="article-shell"><img class="article-hero-img" src="{{ post.image }}"><div class="article-body">
+    {% for block in post.content.split('
+
+') %}{% if loop.first %}<p class="article-intro">{{ block }}</p>{% else %}{% set parts=block.split('
+') %}<h2>{{ parts[0] }}</h2><p>{{ parts[1:]|join(' ') }}</p>{% endif %}{% endfor %}
+    <div class="interactive-box mt-4"><h2>{{ post.category }} Mission</h2><p>{{ mission_text }}</p><a class="btn-main" href="/assistant?prompt={{ ('Explain this article and give me a personal action plan for: ' ~ post.title)|urlencode }}">Ask AI about this topic</a></div>
+    <div class="result-panel mt-4"><div class="result-title">AI Summary</div><div class="ai-output">{{ post.summary }}</div></div>
+  </div></article>
+  <aside class="article-side"><div class="cardx pad"><h3>Student Action Checklist</h3><ul class="checklist">{% for item in checklist %}<li>{{ item }}</li>{% endfor %}</ul><a class="btn-soft w-100" href="{{ tool_link }}">Open related tool</a></div><div class="cardx pad mt-3"><h3>Related Posts</h3>{% for r in related %}<a class="related-mini lift" href="/post/{{ r.id }}"><img src="{{ r.image }}"><span><b>{{ r.title }}</b><small>{{ r.category }}</small></span></a>{% endfor %}</div></aside>
+</div></section>
+{% endblock %}

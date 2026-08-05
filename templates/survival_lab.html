@@ -1,0 +1,7 @@
+{% extends 'base.html' %}{% block title %}Survival Lab{% endblock %}{% block content %}
+<section class="page-hero"><div class="container"><h1 class="page-title">中国校园生存测评</h1><p class="lead">完成 10 个中文问题，系统会生成大型动态结果页、徽章和下一步任务。</p></div></section>
+<section class="section pt-2"><div class="container grid grid-2"><div class="cardx pad"><h2>准备度任务</h2>
+{% for q in ['我可以独自使用地图、支付和公共交通','我已经收藏了安全可靠的餐厅','我能用中文问基本问题','我会按时管理作业和考试','遇到困难时我知道可以找谁帮忙','我知道学校和城市的紧急联系方式','我能看懂常见校园通知','我会提前截图路线和地址','我每周有固定学习计划','我能主动适应新的生活环境'] %}
+<label class="mt-3"><b>{{ q }}</b><input class="score-q form-range" type="range" min="1" max="10" value="6"></label>
+{% endfor %}<button class="btn-main mt-4" onclick="calcScore()">生成完整结果</button></div><div id="scorePreview" class="cardx pad"><h2>结果页面已锁定</h2><p class="lead">点击按钮后，会打开一个大型动态生存档案页，包含徽章、建议和可点击任务。</p></div></div></section>
+{% endblock %}
